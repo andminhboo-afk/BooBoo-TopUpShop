@@ -144,4 +144,153 @@
       width: 190px;
       max-width: 100%;
       border-radius: 12px;
-      border: 1px solid var(--border
+      border: 1px solid var(--border);
+      margin: 8px auto;
+      display: block;
+    }
+    .banner-box {
+      margin-top: 12px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .banner-box img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <h1>💎 BooBoo Top-Up Shop</h1>
+      <p>បញ្ចូលពេជ្យហ្គេមរហ័ស — Mobile Legends • Free Fire • ROS</p>
+    </div>
+
+    <div class="card">
+      <div class="section-title">១. ជ្រើសរើសហ្គេម និងកញ្ចប់ពេជ្យ</div>
+
+      <div class="game-grid" id="gameGrid">
+        <button type="button" class="choice-btn game-btn active" data-game="Mobile Legends">
+          <img src="IMG_0073.jpeg" alt="Mobile Legends" />
+          <span>Mobile Legends</span>
+        </button>
+        <button type="button" class="choice-btn game-btn" data-game="Free Fire">
+          <img src="IMG_0073.jpeg" alt="Free Fire" />
+          <span>Free Fire</span>
+        </button>
+        <button type="button" class="choice-btn game-btn" data-game="ROS">
+          <img src="IMG_0073.jpeg" alt="ROS" />
+          <span>ROS</span>
+        </button>
+      </div>
+
+      <div class="field">
+        <label for="userId">User ID / Player ID *</label>
+        <input type="text" id="userId" placeholder="ឧទាហរណ៍: 123456789" />
+      </div>
+
+      <div class="field" id="zoneField">
+        <label for="zoneId">Zone ID / Server ID (សម្រាប់ MLBB)</label>
+        <input type="text" id="zoneId" placeholder="ឧទាហរណ៍: 1234" />
+      </div>
+
+      <div class="field">
+        <label>ជ្រើសរើសកញ្ចប់ពេជ្យ *</label>
+        <div class="pkg-grid" id="pkgGrid">
+          <button type="button" class="choice-btn pkg-btn active" data-pkg="86 Diamonds - $1.50">
+            86 Diamonds — $1.50
+          </button>
+          <button type="button" class="choice-btn pkg-btn" data-pkg="172 Diamonds - $2.90">
+            172 Diamonds — $2.90
+          </button>
+          <button type="button" class="choice-btn pkg-btn" data-pkg="257 Diamonds - $4.30">
+            257 Diamonds — $4.30
+          </button>
+          <button type="button" class="choice-btn pkg-btn" data-pkg="Weekly Pass - $1.80">
+            Weekly Pass — $1.80
+          </button>
+        </div>
+      </div>
+
+      <div class="summary-box" id="orderSummary"></div>
+      <button type="button" class="copy-btn" id="copyBtn">Copy ព័ត៌មានបញ្ជាទិញ</button>
+    </div>
+
+    <div class="card">
+      <div class="section-title">២. ទូទាត់ប្រាក់ (Payment QR)</div>
+      <div class="qr-box">
+        <div>ស្កេនដើម្បីទូទាត់ (Scan to Pay)</div>
+        <img src="IMG_0063.jpeg" alt="Payment QR" />
+        <div class="note">សូមស្កេន QR Code ដើម្បីទូទាត់ប្រាក់ រួចផ្ញើវិក្កយបត្រ និងព័ត៌មានដែល Copy ចូលទៅ Telegram</div>
+      </div>
+
+      <div class="banner-box">
+        <img src="IMG_0048.jpeg" alt="BooBoo Top-Up Shop Banner" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let selectedGame = 'Mobile Legends';
+    let selectedPkg = '86 Diamonds - $1.50';
+
+    const userIdInput = document.getElementById('userId');
+    const zoneIdInput = document.getElementById('zoneId');
+    const summaryBox = document.getElementById('orderSummary');
+    const copyBtn = document.getElementById('copyBtn');
+
+    function getOrderText() {
+      const uid = userIdInput.value.trim() || '(មិនទាន់បំពេញ)';
+      const zid = zoneIdInput.value.trim() || '-';
+      return `ហ្គេម: ${selectedGame}\nកញ្ចប់: ${selectedPkg}\nUser ID: ${uid}\nZone ID: ${zid}`;
+    }
+
+    function updateSummary() {
+      summaryBox.innerHTML = getOrderText().replace(/\n/g, '<br>');
+    }
+
+    document.querySelectorAll('.game-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.game-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedGame = btn.dataset.game;
+        updateSummary();
+      });
+    });
+
+    document.querySelectorAll('.pkg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.pkg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedPkg = btn.dataset.pkg;
+        updateSummary();
+      });
+    });
+
+    userIdInput.addEventListener('input', updateSummary);
+    zoneIdInput.addEventListener('input', updateSummary);
+
+    copyBtn.addEventListener('click', async () => {
+      const text = getOrderText();
+      try {
+        await navigator.clipboard.writeText(text);
+        copyBtn.textContent = 'បាន Copy រួចរាល់!';
+        setTimeout(() => {
+          copyBtn.textContent = 'Copy ព័ត៌មានបញ្ជាទិញ';
+        }, 1800);
+      } catch (e) {
+        alert('សូម Copy ដោយដៃ:\n\n' + text);
+      }
+    });
+
+    updateSummary();
+  </script>
+</body>
+</html>
